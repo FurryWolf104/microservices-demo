@@ -1,0 +1,15 @@
+server:
+  port: 8888  # Стандартный порт для Config Server
+
+spring:
+  application:
+    name: config-server
+
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: classpath:/config  # Где искать конфиги
+
+  profiles:
+    active: native  # Используем локальные файлы
