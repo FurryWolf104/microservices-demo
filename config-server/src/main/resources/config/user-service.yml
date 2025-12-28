@@ -47,3 +47,55 @@ eureka:
         path: /api-docs
       swagger-ui:
         path: /swagger-ui.html
+
+# Resilience4j Circuit Breaker
+resilience4j:
+  circuitbreaker:
+    instances:
+      userService:  # ВАЖНО: регистр должен быть именно таким
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 5000
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        record-exceptions:
+          - org.springframework.dao.DataAccessException
+          - java.sql.SQLException
+          - java.net.ConnectException
+          - java.util.concurrent.TimeoutException
+        ignore-exceptions:
+          - org.example.service.UserNotFoundException  # Ваш новый класс
+
+  retry:
+    instances:
+      userService:
+        max-attempts: 3
+        wait-duration: 500
+        retry-exceptions:
+          - org.springframework.dao.DataAccessException
+          - java.sql.SQLException
+
+  timelimiter:
+    instances:
+      userService:
+        timeout-duration: 5s
+
+# Actuator для мониторинга Circuit Breaker
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,circuitbreakers,retries
+  endpoint:
+    health:
+      show-details: always
+    circuitbreakers:
+      enabled: true
+    retries:
+      enabled: true
+
+# Логирование для отладки Circuit Breaker
+logging:
+  level:
+    io.github.resilience4j: DEBUG
+    org.springframework.cloud.circuitbreaker: DEBUG
