@@ -1,0 +1,36 @@
+server:
+  port: 8761  # Стандартный порт для Eureka
+
+spring:
+  application:
+    name: discovery-server
+
+eureka:
+  client:
+    # Eureka Server не должен регистрировать себя в себе
+    register-with-eureka: false
+    # Не должен получать реестр от других серверов
+    fetch-registry: false
+    # URL для клиентов, чтобы они могли зарегистрироваться
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+  server:
+    # Отключаем self-preservation для тестов
+    enable-self-preservation: false
+    # Интервал очистки мертвых инстансов (в мс)
+    eviction-interval-timer-in-ms: 5000
+
+  # Настройки инстанса (самого сервера)
+  instance:
+    hostname: localhost
+
+# Настройки Actuator для мониторинга
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
