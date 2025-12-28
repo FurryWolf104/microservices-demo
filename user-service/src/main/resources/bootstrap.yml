@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: user-service  # Имя должно совпадать с конфигом в Config Server
+
+  cloud:
+    config:
+      uri: http://localhost:8888
+      enabled: true
+      fail-fast: true  # Если Config Server недоступен, приложение не запустится
